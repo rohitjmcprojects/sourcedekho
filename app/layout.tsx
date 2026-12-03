@@ -23,10 +23,7 @@ export default function RootLayout({
             {children}
           </div>
 
-          <div className="fixed bottom-5 right-5 z-50 rounded-full border border-white/70 bg-white/25 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-700 shadow-[0_18px_35px_-20px_rgba(15,23,42,0.5)] backdrop-blur-xl">
-            Visitors: NA
-          </div>
-
+        
           <BrandRibbon />
         </body>
       </html>
