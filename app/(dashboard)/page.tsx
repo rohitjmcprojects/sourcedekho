@@ -102,6 +102,9 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       <div className="grid w-full items-start gap-5 px-3 py-4 lg:px-5 xl:grid-cols-[280px_minmax(0,1fr)_360px]">
         {/* Left column: Courses stacked vertically */}
         <section className="min-w-0">
+          <h2 className="mb-3 px-1 text-lg font-extrabold tracking-tight text-slate-800">
+            Content
+          </h2>
           {exams.length ? (
             <div className="flex flex-col gap-4">
               {exams.map((exam) => (
@@ -136,6 +139,9 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
         {/* Middle column: Virtual Library cards */}
         <section className="min-w-0">
+          <h2 className="mb-3 px-1 text-lg font-extrabold tracking-tight text-slate-800">
+            Mastering Exam Services
+          </h2>
           {virtualLibraries.length ? (
             <div className="flex flex-col items-start gap-5">
               {virtualLibraries.map((library) => (
