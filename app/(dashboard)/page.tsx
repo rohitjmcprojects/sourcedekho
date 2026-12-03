@@ -141,7 +141,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         {/* Middle column: Virtual Library cards */}
         <section className="min-w-0">
           <div className="mb-4 px-1">
-            <h2 className="text-xl font-extrabold tracking-tight text-slate-900">Mastering Exam Services</h2>
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-900">Services</h2>
             <div className="mt-2 h-1 w-16 rounded-full bg-cyan-700" />
           </div>
           {virtualLibraries.length ? (

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { sql } from "@/lib/db";
+import { ChevronRight, Home } from "lucide-react";
 
 type ExamRow = {
   id: number;
@@ -44,6 +45,7 @@ export default async function SyllabusWisePage({
 
   let selectedExam: ExamRow | null = null;
   let syllabusRows: SyllabusRow[] = [];
+  let courseNames: string[] = [];
 
   try {
     const exams = await sql<ExamRow[]>`
@@ -82,6 +84,23 @@ export default async function SyllabusWisePage({
         WHERE COALESCE(NULLIF(TO_JSONB(s) ->> 'exam_id', ''), c.exam_id::text) = ${String(selectedExam.id)}
         ORDER BY stage ASC, paper ASC, subject ASC
       `;
+
+      const courses = await sql<{ course_name: string | null }[]>`
+        SELECT DISTINCT
+          COALESCE(
+            NULLIF(TO_JSONB(c) ->> 'title', ''),
+            NULLIF(TO_JSONB(c) ->> 'name', ''),
+            NULLIF(TO_JSONB(c) ->> 'course_name', '')
+          ) AS course_name
+        FROM courses AS c
+        INNER JOIN subjects AS s ON s.course_id = c.id
+        WHERE c.exam_id = ${selectedExam.id}
+        ORDER BY course_name ASC
+      `;
+
+      courseNames = courses
+        .map((course) => course.course_name?.trim() ?? "")
+        .filter(Boolean);
     }
   } catch (error) {
     console.error("Failed to load syllabus-wise data:", error);
@@ -116,17 +135,28 @@ export default async function SyllabusWisePage({
   return (
     <main className="min-h-screen bg-[radial-gradient(circle_at_top,_#f8f6f2_0%,_#f2efe9_32%,_#eef0f3_100%)] px-0 py-0 text-slate-900">
       <div className="w-full px-4 py-6 md:px-8">
-        <div className="mb-6 flex items-center justify-between gap-4">
-          <Link href={`/courses/${examSlug}`} className="text-sm font-medium text-slate-700 hover:text-slate-900">
-            ← Back to categories
-          </Link>
-        </div>
+        {/* Header follows the Exam Page layout: breadcrumb left, exam title right. */}
+        <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-600">
+            <Link href="/" className="inline-flex items-center gap-2 transition hover:text-slate-900">
+              <Home className="h-3.5 w-3.5" />
+              <span>Home</span>
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+            <Link href={`/courses/${examSlug}`} className="tracking-[0.22em] text-slate-900 hover:text-slate-600">
+              {selectedExam?.name ?? examSlug.replace(/-/g, " ")}
+            </Link>
+            {courseNames.map((courseName) => (
+              <span key={courseName} className="max-w-[260px] truncate normal-case tracking-normal text-slate-500">
+                <ChevronRight className="mr-3 inline h-3.5 w-3.5 text-slate-400" />
+                {courseName}
+              </span>
+            ))}
+          </nav>
 
-        <div className="mb-8 text-left">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
-            {selectedExam?.name ?? "Exam"}
-          </p>
-          <h1 className="mt-2 text-2xl font-bold text-slate-900 md:text-3xl">Syllabus-wise</h1>
+          <h1 className="text-left text-2xl font-bold leading-tight text-slate-900 sm:text-right md:text-[30px]">
+            {selectedExam?.description || selectedExam?.name || "Exam"}
+          </h1>
         </div>
 
         {stages.length === 0 ? (
