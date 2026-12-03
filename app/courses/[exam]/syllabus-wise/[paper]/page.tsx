@@ -491,7 +491,7 @@ export default async function SyllabusPaperPage({
           {/* STUDY STRATEGY */}
           <details className="min-w-0 flex-[3] overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 bg-slate-100 px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-700">
-              <span>Strategy</span>
+              <span>Subject Strategy</span>
               <span className="text-slate-500">Show / hide</span>
             </summary>
             <div className="border-t border-slate-200 px-4 py-3 text-sm text-slate-700">
